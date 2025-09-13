@@ -1,0 +1,473 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #D3CEC7 0%, #ffffff 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  font-family: "Poppins", sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: transparent;
+  z-index: 1000;
+}
+
+.image-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+.navbar-brand {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  color: rgb(90, 60, 49);
+}
+
+/* add gap between nav items */
+.navbar-nav {
+  gap: 10px; /* space between each <li> */
+}
+
+.nav-link {
+    font-family: "Poppins", sans-serif !important;
+  font-weight: 600;
+  color: #333;
+  border-radius: 30px; /* keep shape on hover */
+  transition: all 0.2s ease; /* smoother hover */
+}
+
+.nav-link:hover {
+  color: rgb(200, 186, 159);
+  background-color: rgb(90, 60, 49);
+  transform: scale(1.05); /* slight zoom on hover */
+}
+#hero{
+  padding-top: 80px;
+}
+.hero-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.image-wrapper img {
+  display: block;
+  max-width: 80%;
+  height: auto;
+  position: relative;
+  z-index: 1; /* image above texts by default */
+}
+.image-wrapper img:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+  left: 10px;
+}
+/* applies to any heading you want gradient on */
+.gradient-text2 {
+  background: linear-gradient(to bottom, rgb(90, 60, 49), wheat);
+  -webkit-background-clip: text;  /* Safari/Chrome */
+  -webkit-text-fill-color: transparent;
+  background-clip: text;          /* Firefox */
+  color: transparent;             /* fallback */
+}
+
+
+/* Head1 absolutely positioned above Head2 */
+.head1 {
+  position: absolute;
+  top: 35%;              /* vertical center-ish */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(2rem, 9vw, 9rem); /* responsive size */
+  color: rgb(90, 60, 49);
+  font-weight: 700;
+  z-index: 2;            /* above image */
+}
+
+/* Head2 slightly below head1 */
+.head2 {
+  position: absolute;
+  top: calc(47% + 20px); /* 10–20px lower than head1 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(2rem, 9vw, 9rem); /* responsive size */
+  color: wheat;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 0;            /* behind image */
+  white-space: nowrap;
+  opacity: 0.7;          /* slightly transparent */
+}
+h2 {
+  font-weight: 700;
+  color: #3c3c3c;
+}
+p {
+  color: #777;
+}
+
+/* Make carousel show items in a row and center the active one */
+.carousel-inner {
+
+  padding-top: 100px;
+}
+
+/* Base style for items */
+.carousel-item {
+    display: flex !important;       /* use flex to control alignment */
+  justify-content: center;        /* horizontal center */
+  align-items: center;             /* vertical center */
+  text-align: center;
+}
+
+/* Base image size */
+.carousel-item img {
+   width: 300px;
+  height: 300px;          /* fixed height */
+  object-fit: contain;    /* keep aspect ratio inside the box */
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.5s ease;
+}
+
+
+/* Active item becomes larger and clear */
+.carousel-item.active img {
+  transform: scale(1.3);
+  filter: none;
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Inactive items are dimmed and smaller */
+.carousel-item:not(.active) img {
+  filter: blur(3px);
+  transform: scale(0.8);
+  opacity: 0.4;
+}
+
+/* Colored indicators */
+.carousel-indicators {
+  position: relative;
+  margin-top: 30px;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  margin: 0 8px;
+  background-color: #ccc;
+  opacity: 0.5;
+  transition: all 0.3s;
+}
+
+.carousel-indicators .active {
+  opacity: 1;
+  border-color: #333;
+  transform: scale(1.2);
+}
+
+.carousel-indicators [data-bs-slide-to="0"] {
+  background-color: #f5c842; /* yellow */
+}
+.carousel-indicators [data-bs-slide-to="1"] {
+  background-color: #98c379; /* green */
+}
+.carousel-indicators [data-bs-slide-to="2"] {
+  background-color: #d97b7b; /* red */
+}
+
+/* Controls area smaller */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+/* Small screen adjustments */
+
+@media (max-width: 768px) {
+  .head1, .head2 {
+    font-size: clamp(4rem, 8vw, 4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .head1, .head2 {
+    font-size: clamp(4rem, 7vw, 3rem);
+  }
+  
+}
+@media(max-width: 320px) {
+  .head1{
+    font-size: clamp(3rem, 4vw, 3rem);
+  }
+  .head2{
+    font-size: clamp(3rem, 4vw, 3rem);
+    top: calc(47% + 10px);
+  }
+}
+@media (max-width: 600px) {
+  .carousel-item img {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+
+.carousel-item img {
+max-width:700px;
+height: auto;
+  object-fit: cover;
+border-bottom-right-radius: 10px!important;
+border-bottom-left-radius: 10px!important;
+}
+
+.carousel-caption {
+  position: absolute;
+  top: 40%;
+  left: 28%;
+  transform: translateY(-40%);
+  text-align: left;
+  color: #000;
+  max-width: 400px;
+  z-index: 10;
+}
+
+.carousel-caption h5 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.carousel-caption p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .carousel-caption {
+    top: 35%;
+    left: 10%;
+    max-width: 300px;
+  }
+
+  .carousel-caption h5 {
+    font-size: 1.6rem;
+  }
+
+  .carousel-caption p {
+    font-size: 1rem;
+  }
+
+  .carousel-item img {
+    max-height: 350px;      /* shrink height on tablet */
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .carousel-caption {
+    top: 25%;
+    left: 5%;
+    max-width: 220px;
+  }
+
+  .carousel-caption h5 {
+    font-size: 1.2rem;
+  }
+
+  .carousel-caption p {
+    font-size: 0.85rem;
+  }
+
+  .carousel-item img {
+    max-height: 250px;      /* smaller height on mobile */
+  }
+}
+@media (max-width: 320px) {
+  .carousel-caption {
+    top: 20%;
+    left: 5%;
+    max-width: 180px;
+  }
+
+  .carousel-caption h5 {
+    font-size: 1rem;
+  }
+
+  .carousel-caption p {
+    font-size: 0.75rem;
+  }
+
+  .carousel-item img {
+    max-height: 200px;      /* smallest height on very small screens */
+  }
+}
+
+#details {
+  padding: 50px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.details-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+.details-images img {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+.details-images img:hover {
+  transform: scale(1.05);
+}
+.feature-image {
+  position: relative;      /* needed for absolute child positioning */
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feature-text {
+  position: absolute;
+  top: 15%;           /* vertical position */
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;       /* text color over image */
+  z-index: 1;         /* make sure it stays above the image */
+}
+
+.feature-text h2 {
+  font-size: 3rem;
+  margin-bottom: 0.3rem;
+  color: white;
+}
+
+.feature-text p {
+  font-size: 1.20rem;
+}
+.feature-text .btn{
+  font-size: 0.8rem;
+  padding: 5px 15px;
+  background-color: rgb(90, 60, 49);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.feature-text .btn:hover {
+  background-color: rgb(200, 186, 159);
+}
+@media (max-width: 768px) {
+  .feature-text h2 {
+    font-size: 2rem;
+    
+  }
+
+  .feature-text p {
+    font-size: 1rem;
+  }
+  .feature-image{
+    height: 70vh;
+  }
+  .feature-text .btn{
+    font-size: 0.7rem;
+    padding: 4px 12px;
+  }
+}
+@media (max-width: 480px) {
+  .feature-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .feature-text p {
+    font-size: 0.9rem;
+  }
+  .feature-image{
+    height: 50vh;
+  }
+  .feature-text .btn{
+    font-size: 0.6rem;
+    padding: 4px 12px;
+  }
+}
+@media (max-width: 320px) {
+  .feature-text{
+top: 7%;  }
+  .feature-text h2 {
+    font-size: 1.2rem;
+    
+  }
+
+  .feature-text p {
+    font-size: 0.75rem;
+  }
+  .feature-text .btn{
+    font-size: 0.5rem;
+    padding: 4px 12px;
+  }
+  .feature-image{
+    height: 40vh;
+  }
+
+}
+
+footer {
+      background: #f8f9fa; /* light background */
+      border-top: 1px solid #dcdcdc; /* subtle top border */
+    }
+    footer svg {
+      width: 20px;
+      height: 20px;
+      stroke: #666;
+      fill: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    footer svg:hover {
+      stroke: #333;
+      fill: #333;
+    }
+    .footer-logo svg {
+      fill: #555;
+      stroke: none;
+    }
+    .footer-logo span {
+      font-weight: 600;
+      color: #555;
+    }
